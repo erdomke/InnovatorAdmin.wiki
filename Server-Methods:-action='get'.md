@@ -1,10 +1,10 @@
 # AML Query
 
-````
+```xml
 <Item action='get'>
   <!-- Criteria -->
 </Item>
-````
+```
 
 # Pipeline
 <table>

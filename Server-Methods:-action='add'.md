@@ -19,8 +19,8 @@
   &lt;created_on&gt;1/8/2016 2:17:15 PM&lt;/created_on&gt;
   &lt;created_by_id&gt;6789&lt;/created_by_id&gt;
   &lt;property&gt;value&lt;/property&gt;
-  &lt;!-- Other data. Note that property values 
-          are not rendered normally as shown above --&gt;
+  &lt;!-- Note the unusual rendering
+          shown above --&gt;
 &lt;/Item&gt;</pre></td><td></td><td></td></tr>
   <tr><td>Life Cycle</td><td></td><td></td><td>No methods are called, but this is when the state is associated with the item.</td></tr>
   <tr><td>[[onGet|Server Methods: action='get']]</td><td></td><td>Only called if there are one or more onAfterAdd v1 methods</td></tr>

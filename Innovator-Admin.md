@@ -11,10 +11,13 @@ Innovator Admin is a Windows tool for querying and (to a lesser extent) administ
 # Data Stores
 
 ```
-Data Store   Maturity      Implemented Features (as of 2016.2.8.1413)
----------------------------------------------------------------------
-Innovator    Mature        IQ, TOC, Tbl, Sch, Unit
-SQL Server   Development   IQ, TOC
-SOAP         Infancy       IQ, TOC
-Sharepoint   Infancy       TOC
+Data Store   Maturity      Implemented Features [1]  Supported Auth [2]
+-----------------------------------------------------------------------
+Innovator    Mature        IQ, TOC, Tbl, Sch, Unit   Exp
+SQL Server   Development   IQ, TOC                   Exp, Win
+SOAP         Infancy       IQ, TOC                   Exp, Win, Anon
+Sharepoint   Infancy       TOC                       Exp, Win, Anon
 ```
+
+[1] See definitions above
+[2] Exp = Explicit credentials, Win = Windows authentication, Anon = Anonymous

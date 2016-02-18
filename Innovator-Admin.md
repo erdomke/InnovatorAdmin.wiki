@@ -20,4 +20,5 @@ Sharepoint   Infancy       TOC                       Exp, Win, Anon
 ```
 
 [1] See definitions above
+
 [2] Exp = Explicit credentials, Win = Windows authentication, Anon = Anonymous

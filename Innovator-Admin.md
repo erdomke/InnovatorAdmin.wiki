@@ -4,7 +4,7 @@ Innovator Admin is a Windows tool for querying and (to a lesser extent) administ
 - **Table of Contents (TOC)**[1]: renders the structure of the data source as a nested tree of elements
 - **Table-based editing of data (Tbl)**[1]: allows you to write a query and display the results in an editable table such that edits can be saved back to the data source
 - **Schema migration (Sch)**[1]: tools for moving developed solutions from one environment to another (e.g. from DEV to PROD environments)
-- **Unit testing (Unit)**[1]: tools for automated testing of developed solutions
+- [**Unit testing (Unit)**](Unit-Testing)[1]: tools for automated testing of developed solutions
 
 [1] See the table below to figure out where this feature is implemented.
 

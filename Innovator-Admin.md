@@ -8,6 +8,8 @@ Innovator Admin is a Windows tool for querying and (to a lesser extent) administ
 
 [1] See the table below to figure out where this feature is implemented.
 
+# Data Stores
+
 ```
 Data Store   Maturity      Implemented Features (as of 2016.2.8.1413)
 ---------------------------------------------------------------------

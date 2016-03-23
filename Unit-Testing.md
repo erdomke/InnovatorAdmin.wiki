@@ -71,7 +71,7 @@ A possible output of running the above unit test script is included below.  The 
 - A `sessionId` attribute is included with the suite to add additional randomness if passwords are included in the test (see below for details on passwords)
 - A `<Results>` section is placed at the top of the script indicating for each test whether it passed or failed, how many milliseconds it took to complete and the date/time the test was started (in the machine's local timezone).  This section is ignored if included with a test that you run.
 - An `<Out>` section indicates the final values of any parameters for convenience if you would like to copy these value into the `<Init>` section of another test script
-- Any assertions which were missing an `<Expected>` block will have that block filled in.  (The exception to that would be if an error occurred.  In this case, the error will be stored in an `<Actual>` block so that an error is not accidentally specified as an `<Expected>` value.  With that said, an error can be listed as expected with the correct XPath (e.g. `//faultstring`).
+- Any assertions which were missing an `<Expected>` block will have that block filled in.  (The exception to that would be if an error occurred.  In this case, the error will be stored in an `<Actual>` block so that an error is not accidentally specified as an `<Expected>` value.  With that said, an error can be listed as expected with the correct XPath (e.g. `(//faultstring)[1]`).
 
 
 ```xml
@@ -83,43 +83,68 @@ A possible output of running the above unit test script is included below.  The 
   <Out>
     <Param name='HistId'>3BC16EF9E52B4F9792AB76BCE0492F29</Param>
   </Out>
-  <Tests>
-    <!-- An actual test -->
-    <Test name='Verify Part ItemType'>
-      <!-- AML to perform (item tag, sql, DownloadFile, etc.) -->
-      <Item type='ItemType' action='get' id='4F1AC04A2B484F3ABA4E20DB63808A88' select='is_versionable,history_template'>
-      </Item>
-      <!-- Equality assertion based on the specified XPath -->
-      <AssertMatch match='(//Item)[1]'>
-        <Expected>
-          <Item type='ItemType' typeId='450906E86E304F55A34B3C0D65C097EA'>
-            <history_template keyed_name='Default' type='History Template'>3BC16EF9E52B4F9792AB76BCE0492F29</history_template>
-            <is_versionable>1</is_versionable>
-          </Item>
-        </Expected>
-      </AssertMatch>
-      <!-- Save off a parameter from the result using XPath -->
-      <Param name='HistId' select='(//Item)[1]/history_template'>
-        <!--3BC16EF9E52B4F9792AB76BCE0492F29-->
-      </Param>
-    </Test>
-    <!-- Another test -->
-    <Test name='Verify History Template'>
-      <!-- Another query -->
-      <Item type='History Template' action='get' id='@HistId' select='name'>
-      </Item>
-      <!-- Another assertion -->
-      <AssertMatch match='(//Item)[1]'>
-        <Expected>
-          <Item type='History Template' typeId='BA053C68D62E4E5293039323F10E116E'>
-            <name>Default</name>
-          </Item>
-        </Expected>
-      </AssertMatch>
-    </Test>
-  </Tests>
+  <!-- ...
+     SAME AS ABOVE
+  ... -->
 </TestSuite>
 ```
 
 # Passwords and Unit Tests
 
+It is possible to embed passwords in unit tests if you want to login as a particular user (e.g. in order to verify permissions).  The basic structure of such a test is as follows:
+
+```xml
+<Test name='Part Not Discoverable'>
+  <Login type='Explicit' username='USER' password='PASSWORD' />
+  <Item action='get' type='Part' select='item_number'>
+    <item_number>1234</item_number>
+  </Item>
+  <AssertMatch match='(//faultstring)[1]'>
+    <Expected>No items of type Part found.</Expected>
+  </AssertMatch>
+  <Logout />
+</Test>
+```
+
+After the test is run, it will look something like the following.  Notice that the password has been encrypted and encoded.  The encryption is based on the network domain and controller of the computer along with the `sessionId` placed in the TestSuite.
+
+```xml
+<TestSuite sessionId='Jsr/zXSGzieyBlrzi1+PwUl4R0zHvECO'>
+  <Tests>
+    <Test name='Part Not Discoverable'>
+      <Login type='Explicit' username='USER' password='pw:y+8w0F1nXZuGF+PrXylHg3==' />
+      <Item action='get' type='Part' select='item_number'>
+        <item_number>1234</item_number>
+      </Item>
+      <AssertMatch match='(//faultstring)[1]'>
+        <Expected>No items of type Part found.</Expected>
+      </AssertMatch>
+      <Logout />
+    </Test>
+ </Tests>
+</TestSuite>
+```
+
+# Another Example
+
+Another example unit test for further inspiration is this test which verifies basic vault upload/download functionality
+
+```xml
+<TestSuite>
+  <Tests>
+    <Test name='Upload/Download'>
+      <Param name='newId' select='x:NewId()'> />
+      <Item type='File' id='@newId' action='add'>
+        <actual_data encoding='none'>This is a new file.</actual_data>
+        <actual_filename>C:\Test.txt</actual_filename>
+      </Item>
+      <DownloadFile>
+        <Item type='File' id='@newId' action='get' />
+      </DownloadFile>
+      <AssertMatch match='(//Item)[1]'>
+        <Expected>VGhpcyBpcyBhIG5ldyBmaWxlLg==</Expected>
+      </AssertMatch>
+    </Test>
+  </Tests>
+</TestSuite>
+```

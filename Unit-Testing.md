@@ -128,11 +128,12 @@ After the test is run, it will look something like the following.  Notice that t
 </TestSuite>
 ```
 
-# Another Example
+# Other Examples
 
-Another example unit test for further inspiration is this test which verifies basic vault upload/download functionality
+## Upload/Downloads
 
 ```xml
+<!-- Verify basic upload/download functionality -->
 <TestSuite>
   <Tests>
     <Test name='Upload/Download'>
@@ -146,6 +147,28 @@ Another example unit test for further inspiration is this test which verifies ba
       </DownloadFile>
       <AssertMatch match='(//Item)[1]'>
         <Expected>VGhpcyBpcyBhIG5ldyBmaWxlLg==</Expected>
+      </AssertMatch>
+    </Test>
+  </Tests>
+</TestSuite>
+```
+
+## User Configuration
+
+```xml
+<!-- Verify User Configuration -->
+<TestSuite>
+  <Tests>
+    <Test name='Check login disabled for root'>
+      <Item type='User' action='get' select='logon_enabled'>
+        <login_name>root</login_name>
+      </Item>
+      <AssertMatch match='(//Item)[1]'>
+        <Expected>
+          <Item type='User' typeId='45E899CD2859442982EB22BB2DF683E5'>
+            <logon_enabled>0</logon_enabled>
+          </Item>
+        </Expected>
       </AssertMatch>
     </Test>
   </Tests>

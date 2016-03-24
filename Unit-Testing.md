@@ -88,6 +88,9 @@ A possible output of running the above unit test script is included below.  The 
   ... -->
 </TestSuite>
 ```
+# Troubleshooting Unit Tests
+
+If you want to understand why your test is failing, you can easily compare the input to output.  Simply right click in the input area > `Compare To...` > `Output` to launch your preferred diff program for comparing the input and output scripts.  If you agree with all of the results specified in the Output, simply copy the output to the input and re-run it to achieve a passing test.
 
 # Passwords and Unit Tests
 

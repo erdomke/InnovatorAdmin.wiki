@@ -222,6 +222,7 @@ return conn.AmlContext.Result(content.ToString());
 
 # Want to Vault a File
 
+In order to have the AML submitted to the Vault server, you cannot use a simple `Command` object (which was implicitly created from strings in all of the previous examples).  Rather, you need to create an `UploadCommand` as shown in the code below.
 
 **C#**
 
@@ -252,4 +253,129 @@ upload.WithAml(@"<Item type='Document' action='add'>
                    </Relationships>
                 </Item>", fileAml);
 conn.Apply(upload).AssertNoError();
+```
+
+# Download a file
+
+To download a file, use the custom SOAP action of `DownloadFile`.
+
+**C#**
+
+```cs
+var stream = conn.Process(new Command("<Item type='File' action='get' id='@0' />", fileId)
+    .WithAction(CommandAction.DownloadFile));
+```
+
+
+# Want to get an existing Vaulted File and save it with a new Document
+
+This is similar to the last recipe, but uses the `ItemByKeyedName()` extension method to get an existing File
+Item and `copyAsNew` action to create it as a new File Item.
+
+**C#**
+
+```cs
+// Create the Document item
+var aml = conn.AmlContext;
+var docItem = aml.Item(aml.Type("Document"), aml.Action("add"), aml.Property("item_number", "456"));
+
+// Get the File Item.  An except will be thrown if necessary.
+var fileItem = conn.ItemByKeyedName("File", "My Document.doc").AssertItem();
+
+// Duplicate File Item as files should be 1 to 1
+// You need to clone the item to get an editable one
+var fileCopyQuery = fileItem.Clone();
+fileCopyQuery.Action().Set("copyAsNew");
+// Create the Relationship 
+docItem.Add(aml.Relationships(
+  aml.Item(aml.Type("Document File"), aml.Action("add"), fileCopyQuery)
+));
+
+var results = docItem.Apply(conn);
+// Act on the results
+```
+
+# Need to reject an Item Promote
+
+Use the Pre Server Method on the Life Cycle Transition to call a server side Method to validate the Item
+before it is promoted and if invalid rejects the Promote by returning an Error Item.
+
+**C#**
+
+```cs
+var item = arg.Item;
+if (item.Property("cost").AsDouble(0.0) > 500) 
+{
+  throw arg.Conn.AmlContext.ServerException("Error promoting: Item costs more than $500.00");
+}
+return item;
+```
+
+# How to handle multilingual properties
+
+** Not fully supported yet: In progress **
+
+# How to handle date properties
+
+Use the library's ability to convert value for you.
+
+**C#**
+
+```cs
+// Get yesterday's date
+var myDate = DateTime.Now.AddDays(-1);
+
+// Find all methods edited in the past 24 hours
+var results = conn.Apply(@"<Item type='Method' action='get' select='name'>
+                             <modified_on condition='gt'>@0</modified_on>
+                           </Item>", myDate);
+
+// loop through the returned methods and return the list
+var methodList = new System.Text.StringBuilder();
+foreach (var method in results.Items())
+{
+  methodList.Append(method.Property("name").Value).Append(", ");
+}
+```
+
+# Execute AML Asynchronously
+
+In order to support .Net 3.5 without any external dependencies and to better match JQuery, the library implements a Promise API for implementing asynchronous calls.  However, for better compatibility with other async code, the .Net library also supports converting promises to Tasks. 
+
+**C#**
+
+```cs
+// .Net 3.5
+var promise = conn.ApplyAsync("MY_QUERY", true, false)
+  .Done(result => {})
+  .Fail(ex => {});
+
+// .Net 4
+var result = await conn.ApplyAsync("MY_QUERY", true, false).ToTask();
+```
+
+# Avoiding NullReferenceExceptions
+
+When traversing a long tree, it nice not to have to deal with null reference exceptions.  Therefore, the library implements the null-object pattern. Simply check the Exists property to determine if a retrieved property actually exists.
+
+**C#**
+
+```cs
+var firstNameProp = part.CreatedById().AsItem().Property("first_name");
+if (!firstNameProp.Exists)
+{
+    // Get the first_name by other means
+}
+```
+
+# Modifying the HTTP Headers
+
+You have control over the HTTP headers sent with each request to the server.  To modify particular headers, follow a pattern similar to
+
+**C#**
+
+```cs
+var conn = Factory.GetConnection("URL", "USER_AGENT");
+conn.DefaultSettings(r => r.SetHeader("X-CUSTOM-HEADER", "MY_VALUE"));
+conn.Login(new ExplicitCredentials("DATABASE", "USER_NAME", "PASSWORD"));
 ```

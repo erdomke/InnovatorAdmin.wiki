@@ -132,3 +132,124 @@ content.Append("</table>");
 return aml.Result(content.ToString());
 ```
 
+# Apply a Generic Method
+
+Generic methods can be applied by observing that all you need to do is set the `action` attribute to the name of your method.  In this example, assume a server-side method named "Reverse String" exists, and that it returns a result item containing the reversed contents of the `<string>` tag.
+
+**C#**
+
+```cs
+var results = conn.Apply(@"<Item type='Method' action='Reverse String'>
+                             <string>abc</string>
+                           </Item>");
+return aml.Result(results.Value);
+```
+
+# Need for Speed: ApplySQL
+
+Use the `IConnection.ApplySql()` extension method to submit SQL direct to the database. The format of the XML returned by the `IConnection.ApplySql()` method when the SQL statement is a `select` statement is:
+
+```xml
+<SOAP-ENV:Envelope xmlns:SOAP-ENV=...>
+  <SOAP-ENV:Body>
+    <ApplySQLResponse>
+      <Item>
+        <A>aval</A>
+        <B>bval</B>
+        …
+      </Item>
+      <Item>
+      …
+      </Item>
+      …
+    </ApplySQLResponse>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+```
+
+In case executed SQL statement doesn’t return a record set (e.g. update [table] …), the returned AML either contains a `<Fault>` if SQL statement failed or looks like:
+
+```xml
+<SOAP-ENV:Envelope xmlns:SOAP-ENV=...>
+<SOAP-ENV:Body>
+ <ApplySQLResponse>
+ OK
+ </ApplySQLResponse>
+</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+```
+
+This recipe returns the XML from the `ApplySQL()` method and forms HTML for a table to display the data.
+
+**C#**
+
+```cs
+var results = conn.ApplySQL(@"select login_name,first_name,last_name,email 
+  from [user] 
+  order by last_name,first_name");
+var content = new System.Text.StringBuilder(@"<style type='text/css'>
+  table {background:#000000;}
+  th {font:bold 10pt Verdana; background:#0000FF; color:#FFFFFF;}
+  td {font:normal 10pt Verdana; background:#FFFFFF;}
+  caption {font:bold 14pt Verdana; text-align:left;}
+  </style>
+  <table id='tbl' border='0' cellspacing='1' cellpadding='2' datasrc='#itemData'>
+  <caption>User Directory</caption>
+  <thead>
+  <tr>
+  <th>Login Name</th>
+  <th>First Name</th>
+  <th>Last Name</th>
+  <th>EMail</th>
+  </tr>
+  </thead>
+  <tbody>");
+
+foreach (var user in results.Items())
+{
+  content.Append("<tr>");
+  content.Append("<td>").Append(user.Property("login_name").Value).Append("</td>");
+  content.Append("<td>").Append(user.Property("first_name").Value).Append("</td>");
+  content.Append("<td>").Append(user.Property("last_name").Value).Append("</td>");
+  content.Append("<td>").Append(user.Property("email").Value).Append("</td>");
+  content.Append("</tr>");
+}
+content.Append("</tbody>");
+content.Append("</table>");
+
+return conn.AmlContext.Result(content.ToString());
+```
+
+# Want to Vault a File
+
+
+**C#**
+
+```cs
+var upload = conn.CreateUploadCommand();
+var fileAml = upload.AddFile(@"C:\My Document.doc");
+// Note, the ! after the @0! tells the library to inject the raw XML without encoding it.
+upload.WithAml(@"<Item type='Document' action='add'>
+                   <item_number>123</item_number>
+                   <Relationships>
+                     <Item type='Document File' action='add'>
+                       <related_id>@0!</related_id>
+                     </Item>
+                   </Relationships>
+                </Item>", fileAml);
+conn.Apply(upload).AssertNoError();
+
+// You can also upload a file from a stream if it does not exist on disk:
+var memStream = new System.IO.MemoryStream(Encoding.UTF8.GetBytes("FILE_CONTENT"));
+var upload = conn.CreateUploadCommand();
+var fileAml = upload.AddFile(@"C:\My Document.doc", memStream);
+upload.WithAml(@"<Item type='Document' action='add'>
+                   <item_number>123</item_number>
+                   <Relationships>
+                     <Item type='Document File' action='add'>
+                       <related_id>@0!</related_id>
+                     </Item>
+                   </Relationships>
+                </Item>", fileAml);
+conn.Apply(upload).AssertNoError();
+```

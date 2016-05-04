@@ -8,13 +8,13 @@ another (e.g. during DEV to PROD migrations). It is also quickly becoming a
 great tool for querying SQL Server databases (with intellisense for SQL 
 queries) among other data sources.
 
-![AML Studio](/erdomke/InnovatorAdmin/master/doc/aml-studio.png)
+![AML Studio](https://raw.githubusercontent.com/erdomke/InnovatorAdmin/master/doc/aml-studio.png)
 
-![AML Studio](/erdomke/InnovatorAdmin/master/doc/aml-studio-sql.png)
+![AML Studio](https://raw.githubusercontent.com/erdomke/InnovatorAdmin/master/doc/aml-studio-sql.png)
 
 # What makes it better?
 
-## ...[for querying](/erdomke/InnovatorAdmin/master/doc/aml-studio.md)
+## ...[for querying](/erdomke/InnovatorAdmin/blob/master/doc/aml-studio.md)
 
 - Full Intellisense for AML and SQL provides helpful suggestions as you type
 - Run just the query under your cursor with Run Current (or Ctrl+Enter)
@@ -25,7 +25,7 @@ queries) among other data sources.
 - (Innovator only) Renders HTML reports
 - Continually being optimized for running large queries
 
-## ...[for administering (Innovator only)](/erdomke/InnovatorAdmin/master/doc/innovator-installer.md)
+## ...[for administering (Innovator only)](/erdomke/InnovatorAdmin/blob/master/doc/innovator-installer.md)
 
 - Imports and exports are streamlined into a single tool
 - Anything can be exported regardless of the package used in the database
@@ -34,7 +34,7 @@ queries) among other data sources.
 - Useful progress indicators keep you informed of how your exports and imports are doing
 - A helpful error dialog allows you to recover from install errors as they happen
 
-### It leverages the new [Innovator.Client](/erdomke/InnovatorAdmin/master/doc/innovator-client.md) dll!
+### It leverages the new [Innovator.Client](/erdomke/InnovatorAdmin/blob/master/doc/innovator-client.md) dll!
 
 # I want it
 

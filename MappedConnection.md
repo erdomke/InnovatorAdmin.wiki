@@ -21,7 +21,8 @@ No changes have to be made to client-side code to start using mapped connections
 </Servers>
 ```
 
-> Note: the `auth` attribute of `md5` simply indicates that the server is a standard Aras Innovator server which leverages > the MD5 hash of the password as its authentication mechanism
+> Note: the `auth` attribute of `md5` simply indicates that the server is a standard Aras Innovator server which leverages 
+> the MD5 hash of the password as its authentication mechanism
 
 For this file, the Innovator.Client code will present the databases `PROD`, `QA`, and `DEV` to the user.  Any connection
 to `PROD` will be sent to the URL `https://authentication_service.company.com/address` will connections to `QA` or `DEV`

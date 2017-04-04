@@ -19,7 +19,7 @@ To upload a file, simply specify an AML statement similar to the following where
 If you want to specify the contents of the file inline with the upload request (i.e. you don't want Innovator Admin to read data from disk, specify AML similar to
 
 ```xml
-<Item type='File' action='add'>
+<Item type='File' action='add' id='NEW_GUID_HERE'>
   <actual_data>The data that is present in your virtual file</actual_data>
   <actual_filename>C:\Fake\Path\To\File\With\Name\To\Use\In\Innovator.Extension</actual_filename>
 </Item>

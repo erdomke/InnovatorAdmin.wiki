@@ -11,7 +11,7 @@ To download a file, change your SOAP action to `DownloadFile` (one of only a cou
 To upload a file, simply specify an AML statement similar to the following where `actual_filename` points to the file you would like to upload.  (You could also embed this statement in a larger AML call, such as one that adds a relationship.)
 
 ```xml
-<Item type='File' action='add'>
+<Item type='File' action='add' id='NEW_GUID_HERE'>
   <actual_filename>C:\Path\To\File.Extension</actual_filename>
 </Item>
 ```

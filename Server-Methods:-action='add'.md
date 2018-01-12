@@ -15,6 +15,7 @@
   <tr><td>onBeforeAdd</td><td><pre>&lt;Item action='add' id='1234'&gt;
   &lt;property&gt;value&lt;/property&gt;
 &lt;/Item&gt;</pre></td><td></td></tr>
+  <tr><td><em>Permission Checks<em></td><td></td><td>Permission checks occur after the `onBeforeAdd` methods in case the classification is modified which impacts CanAdd permissions.</td></tr>
   <tr><td>GetKeyedName</td><td><pre>&lt;Item id='1234'&gt;
   &lt;!-- All property data** --&gt;
 &lt;/Item&gt;</pre></td><td></td></tr>

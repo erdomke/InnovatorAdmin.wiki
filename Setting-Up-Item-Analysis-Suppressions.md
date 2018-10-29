@@ -1,0 +1,1 @@
+Add the file [ItemAnalysis.Suppressions.InnovatorAdmin.txt](https://github.com/erdomke/InnovatorAdmin/files/1079642/ItemAnalysis.Suppressions.InnovatorAdmin.txt) to the directory `{InstallationPath}\Innovator\Server\App_Data` on your Aras server, most of the import/export functions should also work. (Note, you will need to change the extension from `*.txt` to `*.xml`.
